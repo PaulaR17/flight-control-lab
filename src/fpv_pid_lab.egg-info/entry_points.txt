@@ -1,2 +1,0 @@
-[console_scripts]
-fpv-analyze = fpv_pid_lab.cli:main

@@ -53,20 +53,38 @@ The parser normalizes common Blackbox Explorer export names and expects:
 
 ## Project Structure
 
-- `src/fpv_pid_lab/parser.py` - log parsing adapter
-- `src/fpv_pid_lab/segmentation.py` - flight segment detection
-- `src/fpv_pid_lab/features.py` - metric extraction per segment
-- `src/fpv_pid_lab/reporting.py` - JSON + text reporting
-- `src/fpv_pid_lab/pipeline.py` - orchestration
-- `src/fpv_pid_lab/cli.py` - command line interface
-- `tests/test_pipeline.py` - synthetic end-to-end validation
+```
+flight-control-lab/
+├── configs/                    # YAML/TOML configuration files
+├── data/                       # Sample Blackbox CSV files
+├── examples/                   # Example input files
+│   └── sample_blackbox.csv
+├── notebooks/                  # Exploratory analysis notebooks
+├── src/
+│   └── fpv_pid_lab/
+│       ├── parser/             # Blackbox CSV log parsing adapter
+│       ├── segmentation/       # Flight segment detection
+│       ├── features/           # Metric extraction per segment
+│       ├── tuning/             # (future) Rule-based PID tuning modules
+│       ├── validation/         # (future) Result validation modules
+│       ├── models.py           # Shared data models
+│       ├── pipeline.py         # Orchestration
+│       ├── reporting.py        # JSON + text reporting
+│       └── cli.py              # Command line interface
+└── tests/
+    ├── test_pipeline.py        # Synthetic end-to-end validation
+    ├── test_parser.py
+    ├── test_segmentation.py
+    ├── test_features.py
+    ├── test_tuning.py
+    └── test_validation.py
+```
 
 ## Design For Future Extension
 
 The current architecture is designed to add later without refactoring:
 
-- Rule-based tuning modules consuming the metric JSON
+- Rule-based tuning modules in `src/fpv_pid_lab/tuning/` consuming the metric JSON
 - Scoring system that aggregates segment-level quality signals
 - Optimization loops that propose PID/filter parameter candidates
-
-A future `tuners/` package can be added as a new layer that depends on this pipeline output.
+- Configuration files in `configs/` for tunable thresholds (YAML/TOML)

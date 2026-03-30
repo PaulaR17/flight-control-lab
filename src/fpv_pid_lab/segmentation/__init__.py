@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from .models import Segment, SegmentType
+from ..models import Segment, SegmentType
 
 
 @dataclass(slots=True)
