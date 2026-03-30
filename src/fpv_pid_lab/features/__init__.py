@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.signal import welch
 
-from .models import Segment, SegmentType
+from ..models import Segment, SegmentType
 
 
 def extract_segment_metrics(segment: Segment, sample_rate_hz: float) -> dict:
@@ -93,7 +93,7 @@ def _propwash_metrics(segment: Segment) -> dict:
     residual = np.maximum(0.0, mag - baseline)
 
     if len(t) > 1:
-        osc_energy = float(np.trapz(np.square(residual), t))
+        osc_energy = float(np.trapezoid(np.square(residual), t))
     else:
         osc_energy = 0.0
 
